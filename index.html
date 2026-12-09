@@ -2,228 +2,174 @@
 <html lang="hi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#07552d">
-<title>SB Enterprises – Makhana</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SB Enterprises | Makhana Orders</title>
+<meta name="theme-color" content="#123d2b">
 <style>
-:root{--green:#07552d;--deep:#043d20;--gold:#c99a18;--cream:#fffdf6;--muted:#657568}
-*{box-sizing:border-box}body{margin:0;background:#f4f7f3;color:#183326;font-family:Arial,"Noto Sans Devanagari",sans-serif}
-header{background:linear-gradient(135deg,var(--deep),var(--green));color:white;padding:22px 16px;text-align:center}
-header h1{font-size:24px;margin:0 0 5px}header p{margin:0;color:#f5e7b5;font-size:13px}
-nav{display:flex;gap:8px;justify-content:center;padding:10px;background:white;position:sticky;top:0;z-index:2;box-shadow:0 2px 8px #0001;flex-wrap:wrap}
-button{border:0;border-radius:10px;padding:11px 14px;background:var(--green);color:white;font-weight:700;cursor:pointer}
-.tab{background:#e8efe9;color:var(--green)}.tab.active{background:var(--green);color:white}
-main{max-width:900px;margin:18px auto;padding:0 13px}.panel{background:white;border-radius:16px;padding:17px;margin:12px 0;box-shadow:0 3px 15px #163c2410}
-h2{font-size:19px;color:var(--green);margin:0 0 12px}.sub{color:var(--muted);font-size:13px}
-.products{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px}
-.product{border:1px solid #e1e9e2;border-radius:13px;padding:12px;background:#fff}
-.product b{display:block;color:var(--green);font-size:16px}.price{font-size:20px;font-weight:800;color:#986f00;margin:8px 0}
-label{display:block;font-size:13px;font-weight:700;margin:12px 0 5px}
-input,select,textarea{width:100%;padding:12px;border:1px solid #cbd8ce;border-radius:9px;font-size:16px;background:white}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.full{grid-column:1/-1}
-.cta{width:100%;margin-top:14px;background:#087b42;padding:14px;font-size:16px}
-.secondary{background:#e8efe9;color:var(--green)}.danger{background:#8e3030}
-.hidden{display:none!important}.notice{background:#fff7df;border-left:4px solid var(--gold);padding:10px;border-radius:8px;font-size:13px;margin:10px 0}
-.order{border:1px solid #e1e9e2;border-radius:10px;padding:12px;margin:9px 0;font-size:14px}
-.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}
-footer{text-align:center;color:#718075;padding:20px;font-size:12px}
-.status{font-weight:bold;color:var(--green)}
-@media(max-width:520px){.grid{grid-template-columns:1fr}.full{grid-column:auto}}
+:root{--green:#123d2b;--gold:#d5ad55;--bg:#f5f7f3;--ink:#18231d;--muted:#66736b}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--green);color:white;padding:22px 16px;text-align:center;border-bottom:4px solid var(--gold)}
+header h1{margin:0;font-size:26px}header p{margin:7px 0 0;color:#e7eadf}
+main{max-width:900px;margin:20px auto;padding:0 14px}.card{background:white;border:1px solid #e1e7df;border-radius:14px;padding:17px;margin:14px 0;box-shadow:0 3px 12px #173b2410}
+h2{margin:0 0 12px;color:var(--green);font-size:20px}label{display:block;font-weight:600;margin:10px 0 5px}
+input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5cc;border-radius:8px;font-size:16px;background:white}
+button{border:0;border-radius:9px;padding:11px 16px;background:var(--green);color:white;font-size:15px;font-weight:700;cursor:pointer;margin:6px 4px 4px 0}
+button.secondary{background:#e8eee8;color:var(--green);border:1px solid #cbd8cb}button.gold{background:#b8892f}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.product{border:1px solid #e1e7df;border-radius:10px;padding:12px}.product strong{display:block;color:var(--green);margin-bottom:6px}
+.small{font-size:13px;color:var(--muted)}.hidden{display:none!important}.notice{background:#fff7df;padding:11px;border-radius:8px;color:#654b16;font-size:14px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e4e9e3;text-align:left}
+#qr{max-width:230px;margin:10px auto;display:block}footer{text-align:center;color:var(--muted);padding:20px}
 </style>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
-<header><h1>SB ENTERPRISES</h1><p>Premium Quality Makhana · Darbhanga, Bihar</p></header>
-<nav>
-<button class="tab active" id="customerTab" type="button">ग्राहक ऐप</button>
-<button class="tab" id="companyTab" type="button">कंपनी डैशबोर्ड</button>
-</nav>
+<header><h1>SB Enterprises</h1><p>दरभंगा, बिहार · मखाना थोक एवं पैक्ड उत्पाद</p></header>
 <main>
-<section id="customer">
-<div class="panel">
-<h2>हमारे मखाना उत्पाद</h2>
-<p class="sub">थोक रेट कंपनी द्वारा अपडेट किए जाते हैं।</p>
-<div class="products" id="productCards"><p class="sub">उत्पाद लोड हो रहे हैं...</p></div>
+<section class="card">
+<h2>ग्राहक ऑर्डर</h2>
+<p class="small">ऑर्डर भेजने के बाद कंपनी पुष्टि करेगी। पुष्टि से पहले भुगतान न करें।</p>
+<div class="row">
+<div><label>आपका नाम</label><input id="custName" autocomplete="name" placeholder="पूरा नाम"></div>
+<div><label>मोबाइल नंबर</label><input id="phone" inputmode="tel" placeholder="10 अंकों का मोबाइल नंबर"></div>
 </div>
-<div class="panel">
-<h2>थोक ऑर्डर भेजें</h2>
-<div class="notice">दरभंगा और आसपास न्यूनतम 5 KG · दूसरे राज्यों के लिए न्यूनतम 50 KG</div>
-<form id="orderForm">
-<div class="grid">
-<div><label>आपका नाम</label><input id="customerName" required placeholder="पूरा नाम"></div>
-<div><label>मोबाइल नंबर</label><input id="customerPhone" required inputmode="numeric" pattern="[0-9]{10}" placeholder="10 अंकों का नंबर"></div>
-<div><label>राज्य / क्षेत्र</label><select id="region"><option value="local">दरभंगा / बिहार (Local)</option><option value="other">अन्य राज्य</option></select></div>
-<div><label>उत्पाद</label><select id="productSelect" required></select></div>
-<div><label>मात्रा (KG)</label><input id="qty" type="number" min="5" step="1" value="5" required></div>
-<div><label>रेट</label><input id="rateDisplay" type="text" readonly value="रेट उपलब्ध नहीं"></div>
-<div class="full"><label>पूरा पता</label><input id="address" required placeholder="गाँव/शहर, जिला, राज्य"></div>
-<div class="full"><label>अतिरिक्त जानकारी (वैकल्पिक)</label><input id="note" placeholder="पैकिंग या डिलीवरी संबंधी जानकारी"></div>
+<div class="row">
+<div><label>राज्य</label><input id="state" placeholder="जैसे बिहार"></div>
+<div><label>शहर / जिला</label><input id="city" placeholder="जैसे दरभंगा"></div>
 </div>
-<p id="minimum" class="sub">न्यूनतम ऑर्डर: 5 KG</p>
-<button class="cta" type="submit">ऑर्डर WhatsApp पर भेजें</button>
-</form>
-<p class="sub">ऑर्डर ऑनलाइन डेटाबेस में सेव होगा और WhatsApp संदेश भी खुलेगा। कंपनी पुष्टि के बाद भुगतान की जानकारी देगी।</p>
-</div>
-<div class="panel"><h2>संपर्क</h2><p>SB Enterprises · Manigachhi, Darbhanga, Bihar</p><p>WhatsApp: 7492995061</p></div>
+<label>पूरा पता</label><textarea id="address" rows="2" placeholder="डिलीवरी का पता"></textarea>
+<h2 style="margin-top:18px">उत्पाद चुनें</h2>
+<div id="products" class="grid"><p>उत्पाद लोड हो रहे हैं...</p></div>
+<label>अन्य जानकारी (वैकल्पिक)</label><textarea id="notes" rows="2" placeholder="कोई विशेष निर्देश"></textarea>
+<button id="submitOrder">ऑर्डर भेजें</button>
+<p id="orderMsg" class="small"></p>
 </section>
 
-<section id="company" class="hidden">
-<div class="panel" id="loginPanel">
-<h2>कंपनी लॉगिन</h2>
-<p class="sub">केवल अधिकृत कंपनी एडमिन लॉगिन करें।</p>
-<label>कंपनी ईमेल</label><input id="adminEmail" type="email" autocomplete="username" placeholder="कंपनी ईमेल">
-<label>पासवर्ड</label><input id="adminPassword" type="password" autocomplete="current-password" placeholder="पासवर्ड">
-<button class="cta" id="loginButton" type="button">लॉगिन करें</button>
-<p id="loginMessage" class="sub"></p>
-</div>
-<div class="hidden" id="adminPanel">
-<div class="panel">
-<div class="row"><h2>कंपनी डैशबोर्ड</h2><button class="secondary" id="logoutButton" type="button">लॉगआउट</button></div>
-<p class="sub">रेट बदलने के बाद ग्राहक ऐप में नया रेट दिखाई देगा।</p>
-<div class="grid">
-<div><label>4 सूता रेट (₹/KG)</label><input id="r4" type="number" min="0" placeholder="रेट भरें"></div>
-<div><label>5 सूता रेट (₹/KG)</label><input id="r5" type="number" min="0" placeholder="रेट भरें"></div>
-<div><label>6 सूता रेट (₹/KG)</label><input id="r6" type="number" min="0" placeholder="रेट भरें"></div>
-<div><label>Chatpata 12g पैक (₹/पीस)</label><input id="rchat" type="number" min="0" placeholder="रेट भरें"></div>
-</div>
-<button class="cta" id="saveRatesButton" type="button">रेट सेव करें</button>
-<p id="rateMessage" class="sub"></p>
-</div>
-<div class="panel"><h2>प्राप्त ऑर्डर</h2><div id="orders"><p class="sub">ऑर्डर लोड हो रहे हैं...</p></div><button class="secondary" id="refreshOrders" type="button">ऑर्डर रीफ्रेश करें</button></div>
+<section class="card hidden" id="paymentCard">
+<h2>भुगतान</h2>
+<p id="paymentSummary"></p>
+<div class="notice">कंपनी से ऑर्डर और कुल राशि की पुष्टि होने के बाद ही भुगतान करें। भुगतान करने से पहले UPI ऐप में प्राप्तकर्ता का नाम जांचें।</div>
+<p><strong>UPI ID:</strong> <span id="upiText"></span></p>
+<div style="text-align:center"><canvas id="qr"></canvas></div>
+<button class="gold" id="payNow">UPI ऐप से भुगतान करें</button>
+<p class="small">भुगतान की पुष्टि अपने बैंक/UPI ऐप में करें। केवल स्क्रीनशॉट को भुगतान का प्रमाण न मानें।</p>
+</section>
+
+<section class="card">
+<h2>कंपनी एडमिन लॉगिन</h2>
+<label>कंपनी ईमेल</label><input id="adminEmail" type="email" autocomplete="username">
+<label>पासवर्ड</label><input id="adminPassword" type="password" autocomplete="current-password">
+<button id="login">लॉगिन</button><button class="secondary" id="logout" style="display:none">लॉगआउट</button>
+<p id="adminMsg" class="small"></p>
+<div id="adminPanel" class="hidden">
+<h2>ऑर्डर सूची</h2><button class="secondary" id="refreshOrders">रिफ्रेश</button>
+<div id="orders"></div>
+<h2 style="margin-top:20px">उत्पाद और रेट</h2>
+<div id="adminProducts"></div>
+<p class="small">इस शुरुआती संस्करण में UPI ID कोड में स्थिर रखी गई है। इसे बदलने के लिए केवल अपने सुरक्षित GitHub अकाउंट से कोड अपडेट करें।</p>
 </div>
 </section>
 </main>
-<footer>SB Enterprises · Darbhanga, Bihar</footer>
+<footer>SB Enterprises · सुरक्षित ऑर्डर प्रक्रिया</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
 <script>
-/* केवल Supabase Project URL और Publishable key यहाँ भरें। Secret/service_role key कभी न डालें। */
+/* ===================== CONFIGURATION =====================
+   नीचे केवल Supabase Project URL और Publishable/anon key भरें।
+   कभी भी service_role / secret key यहाँ न डालें।
+=========================================================== */
 const SUPABASE_URL = "https://tjptqoryvrqkjesorffv.supabase.co";
-const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_TT1Ljtb5vl3HVyTb3naRhw_N3kJCZZ0";
-const WHATSAPP_NUMBER = "917492995061";
-const configured = !SUPABASE_URL.includes("PASTE_") && !SUPABASE_PUBLISHABLE_KEY.includes("PASTE_");
-const db = configured && window.supabase ? window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY) : null;
+const SUPABASE_ANON_KEY = "sb_publishable_TT1Ljtb5vl3HVyTb3naRhw_N3kJCZZ0";
+const UPI_ID = "mrsubhashsahni7-4@okaxis";
+const PAYEE_NAME = "SB Enterprises";
+
+const configured = SUPABASE_URL.startsWith("https://") &&
+  !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
-let products = [];
-let currentAdmin = false;
-const localProducts = [
-{id:"MAKHANA-4",name:"Makhana 4 Suta",unit:"kg"},
-{id:"MAKHANA-5",name:"Makhana 5 Suta",unit:"kg"},
-{id:"MAKHANA-6",name:"Makhana 6 Suta",unit:"kg"},
-{id:"CHATPATA-12G",name:"Chatpata 12g",unit:"pack"}
-];
-function setTab(which){
-$("customer").classList.toggle("hidden",which!=="customer");
-$("company").classList.toggle("hidden",which!=="company");
-$("customerTab").classList.toggle("active",which==="customer");
-$("companyTab").classList.toggle("active",which==="company");
-}
-$("customerTab").addEventListener("click",()=>setTab("customer"));
-$("companyTab").addEventListener("click",()=>setTab("company"));
-function showPrice(p){return p.price===null||p.price===undefined||p.price===""?"रेट जल्द अपडेट होगा":`₹${p.price}${p.unit==="pack"?" / पीस":" / KG"}`;}
+let cartProducts = [];
+let lastOrderTotal = 0;
+let lastOrderId = null;
+
+function msg(id,text){$(id).textContent=text}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
+function checkConfig(){if(!db){msg("orderMsg","सेटअप अधूरा है: index.html में Supabase URL और Publishable/anon key भरें।");return false}return true}
+
 async function loadProducts(){
-if(!db){$("productCards").innerHTML='<p class="notice">ऐप को डेटाबेस से जोड़ने के लिए अभी Project URL और Publishable key भरना बाकी है।</p>';return;}
-const {data,error}=await db.from("products").select("id,name,sku,unit,price,is_active").eq("is_active",true).order("name");
-if(error){$("productCards").textContent="उत्पाद लोड नहीं हुए: "+error.message;return;}
-products=data||[];
-$("productCards").innerHTML=products.map(p=>`<div class="product"><b>${escapeHtml(p.name)}</b><div class="price">${showPrice(p)}</div><span class="sub">थोक उत्पाद</span></div>`).join("");
-$("productSelect").innerHTML=products.map(p=>`<option value="${p.id}">${escapeHtml(p.name)}</option>`).join("");
-updateRate();
+ if(!checkConfig())return;
+ const {data,error}=await db.from("products").select("id,name,sku,unit,price").eq("is_active",true).order("name");
+ if(error){$("products").textContent="उत्पाद लोड नहीं हुए: "+error.message;return}
+ cartProducts=data||[];
+ $("products").innerHTML=cartProducts.map(p=>`<div class="product"><strong>${esc(p.name)}</strong><div>${money(p.price)} / ${esc(p.unit||"KG")}</div><label>मात्रा (${esc(p.unit||"KG")})</label><input type="number" min="0" step="0.5" value="0" id="qty-${esc(p.id)}"></div>`).join("") || "अभी उत्पाद उपलब्ध नहीं हैं।";
 }
-function escapeHtml(v){return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));}
-function updateRate(){
-const p=products.find(x=>x.id===$("productSelect").value);
-$("rateDisplay").value=p?showPrice(p):"रेट उपलब्ध नहीं";
+
+async function submitOrder(){
+ if(!checkConfig())return;
+ const name=$("custName").value.trim(), phone=$("phone").value.trim();
+ if(!name||!/^[6-9]\d{9}$/.test(phone)){msg("orderMsg","कृपया नाम और सही 10 अंकों का मोबाइल नंबर भरें।");return}
+ const items=[];let total=0;
+ for(const p of cartProducts){const qty=Number($("qty-"+p.id)?.value||0);if(qty>0){items.push({product_id:p.id,name:p.name,sku:p.sku,qty,unit:p.unit,rate:Number(p.price),line_total:qty*Number(p.price)});total+=qty*Number(p.price)}}
+ if(!items.length){msg("orderMsg","कम से कम एक उत्पाद की मात्रा भरें।");return}
+ const orderId=crypto.randomUUID();
+ const payload={id:orderId,customer_name:name,phone,region:$("state").value.trim(),state:$("state").value.trim(),city:$("city").value.trim(),address:$("address").value.trim(),items,notes:$("notes").value.trim(),status:"pending"};
+ const {error}=await db.from("orders").insert(payload);
+ if(error){msg("orderMsg","ऑर्डर नहीं गया: "+error.message);return}
+ lastOrderId=orderId;lastOrderTotal=total;
+ msg("orderMsg","ऑर्डर भेज दिया गया। कंपनी पुष्टि के बाद भुगतान करें। ऑर्डर नंबर: "+orderId);
+ $("paymentCard").classList.remove("hidden");
+ $("paymentSummary").textContent="आपका अनुमानित ऑर्डर मूल्य: "+money(total)+" (कंपनी की पुष्टि के बाद अंतिम राशि मान्य होगी)।";
+ $("upiText").textContent=UPI_ID;
+ const upi=`upi://pay?pa=${encodeURIComponent(UPI_ID)}&pn=${encodeURIComponent(PAYEE_NAME)}&am=${encodeURIComponent(total.toFixed(2))}&cu=INR&tn=${encodeURIComponent("SB order "+orderId)}`;
+ $("payNow").onclick=()=>{if(!lastOrderId)return;window.location.href=upi};
+ QRCode.toCanvas($("qr"),upi,{width:220,margin:2},err=>{if(err)console.error(err)});
 }
-function updateMinimum(){
-const local=$("region").value==="local",min=local?5:50;
-$("qty").min=min;$("qty").value=min;$("minimum").textContent=`न्यूनतम ऑर्डर: ${min} KG`;
+
+async function isAdmin(){
+ const {data:{user}}=await db.auth.getUser();
+ if(!user)return false;
+ const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+ return !error && !!data;
 }
-$("productSelect").addEventListener("change",updateRate);
-$("region").addEventListener("change",updateMinimum);
-$("orderForm").addEventListener("submit",async e=>{
-e.preventDefault();
-if(!db){alert("ऐप का डेटाबेस कनेक्शन अभी पूरा नहीं हुआ है।");return;}
-const region=$("region").value,qty=Number($("qty").value),min=region==="local"?5:50;
-if(qty<min){alert(`न्यूनतम ऑर्डर ${min} KG है।`);return;}
-const p=products.find(x=>x.id===$("productSelect").value);
-if(!p){alert("कृपया उत्पाद चुनें।");return;}
-const customer={name:$("customerName").value.trim(),phone:$("customerPhone").value.trim(),address:$("address").value.trim(),note:$("note").value.trim()};
-const order={customer_name:customer.name,phone:customer.phone,region:region==="local"?"Local":"Other State",state:region==="local"?"Bihar":"",city:"",address:customer.address,items:[{product_id:p.id,product_name:p.name,quantity:qty,unit:p.unit,price:p.price}],notes:customer.note,status:"pending"};
-const {error}=await db.from("orders").insert(order);
-if(error){alert("ऑर्डर सेव नहीं हुआ: "+error.message);return;}
-const message=[
-"SB Enterprises Order",
-"Name: "+customer.name,"Phone: "+customer.phone,"Region: "+order.region,
-"Product: "+p.name,"Quantity: "+qty+" "+(p.unit==="pack"?"pack":"KG"),
-"Rate: "+showPrice(p),"Address: "+customer.address,"Note: "+customer.note
-].join("\n");
-window.open("https://wa.me/"+WHATSAPP_NUMBER+"?text="+encodeURIComponent(message),"_blank");
-alert("आपका ऑर्डर कंपनी को भेज दिया गया है। कंपनी पुष्टि के बाद भुगतान की जानकारी देगी।");
-$("orderForm").reset();updateMinimum();updateRate();
-});
-async function checkAdmin(){
-if(!db)return;
-const {data:{session}}=await db.auth.getSession();
-if(!session){showAdmin(false);return;}
-const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",session.user.id).maybeSingle();
-showAdmin(!error&&!!data);
+async function login(){
+ if(!checkConfig())return;
+ const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
+ if(error){msg("adminMsg","लॉगिन नहीं हुआ: "+error.message);return}
+ if(!(await isAdmin())){await db.auth.signOut();msg("adminMsg","इस अकाउंट को Admin अनुमति नहीं मिली है।");return}
+ msg("adminMsg","लॉगिन सफल।");$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";
+ await loadAdmin();
 }
-function showAdmin(ok){
-currentAdmin=ok;$("loginPanel").classList.toggle("hidden",ok);$("adminPanel").classList.toggle("hidden",!ok);
-if(ok){loadAdminRates();loadOrders();}
+async function logout(){await db.auth.signOut();$("adminPanel").classList.add("hidden");$("logout").style.display="none";msg("adminMsg","लॉगआउट हो गया।")}
+async function loadAdmin(){
+ if(!(await isAdmin())){await logout();return}
+ const {data:orders,error}=await db.from("orders").select("*").order("created_at",{ascending:false}).limit(100);
+ if(error){$("orders").textContent=error.message}else{
+ $("orders").innerHTML=(orders||[]).map(o=>`<div class="product"><strong>${esc(o.customer_name)} · ${esc(o.phone)}</strong><div>${esc(o.city||"")} ${esc(o.state||"")} · ${esc(o.status)}</div><div>${esc(JSON.stringify(o.items||[]))}</div><label>स्थिति</label><select id="status-${esc(o.id)}"><option value="pending">Pending</option><option value="confirmed">Confirmed</option><option value="paid">Paid</option><option value="dispatched">Dispatched</option><option value="cancelled">Cancelled</option></select><button onclick="updateStatus('${esc(o.id)}')">स्थिति सेव करें</button></div>`).join("")||"अभी कोई ऑर्डर नहीं।";
+ for(const o of (orders||[])){const el=$("status-"+o.id);if(el)el.value=o.status||"pending"}
+ }
+ const {data:products}=await db.from("products").select("*").order("name");
+ $("adminProducts").innerHTML=(products||[]).map(p=>`<div class="product"><strong>${esc(p.name)} (${esc(p.sku)})</strong><div class="row"><input type="number" min="0" step="0.01" id="price-${esc(p.id)}" value="${Number(p.price)}"><select id="active-${esc(p.id)}"><option value="true">Active</option><option value="false">Inactive</option></select></div><button onclick="saveProduct('${esc(p.id)}')">रेट/स्थिति सेव करें</button></div>`).join("");
+ for(const p of (products||[])){const el=$("active-"+p.id);if(el)el.value=String(!!p.is_active)}
 }
-$("loginButton").addEventListener("click",async()=>{
-if(!db){$("loginMessage").textContent="पहले Project URL और Publishable key भरना बाकी है।";return;}
-$("loginMessage").textContent="लॉगिन हो रहा है...";
-const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
-if(error){$("loginMessage").textContent="लॉगिन नहीं हुआ: "+error.message;return;}
-await checkAdmin();
-if(!currentAdmin){await db.auth.signOut();$("loginMessage").textContent="इस ईमेल को admin_users में अनुमति नहीं मिली है।";return;}
-$("loginMessage").textContent="";
-});
-$("logoutButton").addEventListener("click",async()=>{await db.auth.signOut();showAdmin(false);});
-async function loadAdminRates(){
-const {data,error}=await db.from("products").select("id,sku,price");
-if(error){$("rateMessage").textContent=error.message;return;}
-const bySku=Object.fromEntries((data||[]).map(p=>[p.sku,p.price]));
-$("r4").value=bySku["MAKHANA-4"]??"";
-$("r5").value=bySku["MAKHANA-5"]??"";
-$("r6").value=bySku["MAKHANA-6"]??"";
-$("rchat").value=bySku["CHATPATA-12G"]??"";
+async function updateStatus(id){
+ if(!(await isAdmin()))return;
+ const status=$("status-"+id).value;
+ const {error}=await db.from("orders").update({status}).eq("id",id);
+ msg("adminMsg",error?"स्थिति नहीं बदली: "+error.message:"ऑर्डर की स्थिति सेव हो गई।");await loadAdmin();
 }
-$("saveRatesButton").addEventListener("click",async()=>{
-if(!currentAdmin)return;
-const values=[["MAKHANA-4",$("r4").value],["MAKHANA-5",$("r5").value],["MAKHANA-6",$("r6").value],["CHATPATA-12G",$("rchat").value]];
-for(const [sku,value] of values){
-if(value==="")continue;
-const {error}=await db.from("products").update({price:Number(value)}).eq("sku",sku);
-if(error){$("rateMessage").textContent="रेट सेव नहीं हुआ: "+error.message;return;}
+async function saveProduct(id){
+ if(!(await isAdmin()))return;
+ const price=Number($("price-"+id).value),is_active=$("active-"+id).value==="true";
+ if(!Number.isFinite(price)||price<0){msg("adminMsg","रेट सही भरें।");return}
+ const {error}=await db.from("products").update({price,is_active}).eq("id",id);
+ msg("adminMsg",error?"बदलाव सेव नहीं हुआ: "+error.message:"उत्पाद अपडेट हो गया।");await loadAdmin();
 }
-$("rateMessage").textContent="रेट ऑनलाइन सेव हो गए।";
-await loadProducts();
-});
-async function loadOrders(){
-if(!currentAdmin)return;
-$("orders").innerHTML='<p class="sub">ऑर्डर लोड हो रहे हैं...</p>';
-const {data,error}=await db.from("orders").select("id,customer_name,phone,region,address,items,notes,status,created_at").order("created_at",{ascending:false}).limit(100);
-if(error){$("orders").textContent="ऑर्डर लोड नहीं हुए: "+error.message;return;}
-if(!data.length){$("orders").innerHTML='<p class="sub">अभी कोई ऑर्डर नहीं आया है।</p>';return;}
-$("orders").innerHTML=data.map(o=>{
-const items=Array.isArray(o.items)?o.items:[];
-const details=items.map(i=>`${escapeHtml(i.product_name||"उत्पाद")} — ${escapeHtml(i.quantity)} ${i.unit==="pack"?"pack":"KG"}`).join("<br>");
-return `<div class="order"><b>${escapeHtml(o.customer_name)}</b><br>${details}<br>क्षेत्र: ${escapeHtml(o.region)}<br>मोबाइल: ${escapeHtml(o.phone)}<br>पता: ${escapeHtml(o.address)}<br>स्थिति: <span class="status">${escapeHtml(o.status)}</span><br><span class="sub">${new Date(o.created_at).toLocaleString("en-IN")}</span><br><button type="button" class="secondary" data-order-id="${o.id}" data-status="confirmed">पुष्टि करें</button> <button type="button" class="secondary" data-order-id="${o.id}" data-status="completed">पूरा हुआ</button></div>`;
-}).join("");
-}
-$("orders").addEventListener("click",async e=>{
-const btn=e.target.closest("button[data-order-id]");if(!btn||!currentAdmin)return;
-const {error}=await db.from("orders").update({status:btn.dataset.status}).eq("id",btn.dataset.orderId);
-if(error){alert("स्थिति अपडेट नहीं हुई: "+error.message);return;}
-await loadOrders();
-});
-$("refreshOrders").addEventListener("click",loadOrders);
-(async()=>{
-if(!configured){$("productCards").innerHTML='<p class="notice">डेटाबेस कनेक्शन सेट करना बाकी है। अभी ग्राहक ऑर्डर न भेजें।</p>';return;}
-await loadProducts();await checkAdmin();
-})();
+$("submitOrder").addEventListener("click",submitOrder);
+$("login").addEventListener("click",login);
+$("logout").addEventListener("click",logout);
+$("refreshOrders").addEventListener("click",loadAdmin);
+if(db){loadProducts();db.auth.onAuthStateChange(async(_event,session)=>{if(session?.user && await isAdmin()){$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";loadAdmin()}})}
+else{ $("products").textContent="Supabase सेटअप बाकी है।";msg("adminMsg","पहले Supabase URL और Publishable/anon key भरें।"); }
 </script>
 </body>
 </html>
