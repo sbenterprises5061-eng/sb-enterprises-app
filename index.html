@@ -15,7 +15,8 @@ h2{margin:0 0 12px;color:var(--green);font-size:20px}label{display:block;font-we
 input,select,textarea{width:100%;padding:11px;border:1px solid #cbd5cc;border-radius:8px;font-size:16px;background:white}
 button{border:0;border-radius:9px;padding:11px 16px;background:var(--green);color:white;font-size:15px;font-weight:700;cursor:pointer;margin:6px 4px 4px 0}
 button.secondary{background:#e8eee8;color:var(--green);border:1px solid #cbd8cb}button.gold{background:#b8892f}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.product{border:1px solid #e1e7df;border-radius:10px;padding:12px}.product strong{display:block;color:var(--green);margin-bottom:6px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px}.product{border:1px solid #e1e7df;border-radius:10px;padding:12px}
+.product strong{display:block;color:var(--green);margin-bottom:6px}
 .small{font-size:13px;color:var(--muted)}.hidden{display:none!important}.notice{background:#fff7df;padding:11px;border-radius:8px;color:#654b16;font-size:14px}
 .row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1}
 table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;border-bottom:1px solid #e4e9e3;text-align:left}
@@ -43,54 +44,49 @@ table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px;borde
 <button id="submitOrder">ऑर्डर भेजें</button>
 <p id="orderMsg" class="small"></p>
 </section>
-
 <section class="card hidden" id="paymentCard">
-<h2>भुगतान</h2>
-<p id="paymentSummary"></p>
+<h2>भुगतान</h2><p id="paymentSummary"></p>
 <div class="notice">कंपनी से ऑर्डर और कुल राशि की पुष्टि होने के बाद ही भुगतान करें। भुगतान करने से पहले UPI ऐप में प्राप्तकर्ता का नाम जांचें।</div>
 <p><strong>UPI ID:</strong> <span id="upiText"></span></p>
 <div style="text-align:center"><canvas id="qr"></canvas></div>
 <button class="gold" id="payNow">UPI ऐप से भुगतान करें</button>
 <p class="small">भुगतान की पुष्टि अपने बैंक/UPI ऐप में करें। केवल स्क्रीनशॉट को भुगतान का प्रमाण न मानें।</p>
 </section>
-
 <section class="card">
 <h2>कंपनी एडमिन लॉगिन</h2>
 <label>कंपनी ईमेल</label><input id="adminEmail" type="email" autocomplete="username">
 <label>पासवर्ड</label><input id="adminPassword" type="password" autocomplete="current-password">
 <button id="login">लॉगिन</button><button class="secondary" id="logout" style="display:none">लॉगआउट</button>
 <p id="adminMsg" class="small"></p>
+
+<section class="card hidden" id="passwordResetPanel">
+<h2>नया पासवर्ड सेट करें</h2>
+<p class="small">रिकवरी ईमेल से आए लिंक के बाद यहाँ नया पासवर्ड दो बार भरें।</p>
+<label>नया पासवर्ड</label><input id="newPassword" type="password" autocomplete="new-password" minlength="8" placeholder="कम से कम 8 अक्षर">
+<label>नया पासवर्ड दोबारा लिखें</label><input id="confirmPassword" type="password" autocomplete="new-password" minlength="8" placeholder="पासवर्ड दोबारा लिखें">
+<button id="saveNewPassword">नया पासवर्ड सेव करें</button>
+<p id="resetMsg" class="small"></p>
+</section>
+
 <div id="adminPanel" class="hidden">
-<h2>ऑर्डर सूची</h2><button class="secondary" id="refreshOrders">रिफ्रेश</button>
-<div id="orders"></div>
-<h2 style="margin-top:20px">उत्पाद और रेट</h2>
-<div id="adminProducts"></div>
+<h2>ऑर्डर सूची</h2><button class="secondary" id="refreshOrders">रिफ्रेश</button><div id="orders"></div>
+<h2 style="margin-top:20px">उत्पाद और रेट</h2><div id="adminProducts"></div>
 <p class="small">इस शुरुआती संस्करण में UPI ID कोड में स्थिर रखी गई है। इसे बदलने के लिए केवल अपने सुरक्षित GitHub अकाउंट से कोड अपडेट करें।</p>
 </div>
 </section>
 </main>
 <footer>SB Enterprises · सुरक्षित ऑर्डर प्रक्रिया</footer>
-
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcode/1.5.3/qrcode.min.js"></script>
 <script>
-/* ===================== CONFIGURATION =====================
-   नीचे केवल Supabase Project URL और Publishable/anon key भरें।
-   कभी भी service_role / secret key यहाँ न डालें।
-=========================================================== */
 const SUPABASE_URL = "https://tjptqoryvrqkjesorffv.supabase.co";
 const SUPABASE_ANON_KEY = "sb_publishable_TT1Ljtb5vl3HVyTb3naRhw_N3kJCZZ0";
 const UPI_ID = "mrsubhashsahni7-4@okaxis";
 const PAYEE_NAME = "SB Enterprises";
-
-const configured = SUPABASE_URL.startsWith("https://") &&
-  !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
+const configured = SUPABASE_URL.startsWith("https://") && !SUPABASE_URL.includes("PASTE_") && !SUPABASE_ANON_KEY.includes("PASTE_");
 const db = configured ? window.supabase.createClient(SUPABASE_URL,SUPABASE_ANON_KEY) : null;
 const $ = id => document.getElementById(id);
-let cartProducts = [];
-let lastOrderTotal = 0;
-let lastOrderId = null;
-
+let cartProducts = [], lastOrderTotal = 0, lastOrderId = null;
 function msg(id,text){$(id).textContent=text}
 function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 function money(n){return "₹"+Number(n||0).toLocaleString("en-IN",{maximumFractionDigits:2})}
@@ -103,7 +99,6 @@ async function loadProducts(){
  cartProducts=data||[];
  $("products").innerHTML=cartProducts.map(p=>`<div class="product"><strong>${esc(p.name)}</strong><div>${money(p.price)} / ${esc(p.unit||"KG")}</div><label>मात्रा (${esc(p.unit||"KG")})</label><input type="number" min="0" step="0.5" value="0" id="qty-${esc(p.id)}"></div>`).join("") || "अभी उत्पाद उपलब्ध नहीं हैं।";
 }
-
 async function submitOrder(){
  if(!checkConfig())return;
  const name=$("custName").value.trim(), phone=$("phone").value.trim();
@@ -124,10 +119,8 @@ async function submitOrder(){
  $("payNow").onclick=()=>{if(!lastOrderId)return;window.location.href=upi};
  QRCode.toCanvas($("qr"),upi,{width:220,margin:2},err=>{if(err)console.error(err)});
 }
-
 async function isAdmin(){
- const {data:{user}}=await db.auth.getUser();
- if(!user)return false;
+ const {data:{user}}=await db.auth.getUser();if(!user)return false;
  const {data,error}=await db.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
  return !error && !!data;
 }
@@ -136,8 +129,7 @@ async function login(){
  const {error}=await db.auth.signInWithPassword({email:$("adminEmail").value.trim(),password:$("adminPassword").value});
  if(error){msg("adminMsg","लॉगिन नहीं हुआ: "+error.message);return}
  if(!(await isAdmin())){await db.auth.signOut();msg("adminMsg","इस अकाउंट को Admin अनुमति नहीं मिली है।");return}
- msg("adminMsg","लॉगिन सफल।");$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";
- await loadAdmin();
+ msg("adminMsg","लॉगिन सफल।");$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";await loadAdmin();
 }
 async function logout(){await db.auth.signOut();$("adminPanel").classList.add("hidden");$("logout").style.display="none";msg("adminMsg","लॉगआउट हो गया।")}
 async function loadAdmin(){
@@ -153,8 +145,7 @@ async function loadAdmin(){
 }
 async function updateStatus(id){
  if(!(await isAdmin()))return;
- const status=$("status-"+id).value;
- const {error}=await db.from("orders").update({status}).eq("id",id);
+ const status=$("status-"+id).value;const {error}=await db.from("orders").update({status}).eq("id",id);
  msg("adminMsg",error?"स्थिति नहीं बदली: "+error.message:"ऑर्डर की स्थिति सेव हो गई।");await loadAdmin();
 }
 async function saveProduct(id){
@@ -164,12 +155,38 @@ async function saveProduct(id){
  const {error}=await db.from("products").update({price,is_active}).eq("id",id);
  msg("adminMsg",error?"बदलाव सेव नहीं हुआ: "+error.message:"उत्पाद अपडेट हो गया।");await loadAdmin();
 }
+async function saveNewPassword(){
+ if(!checkConfig())return;
+ const p=$("newPassword").value, c=$("confirmPassword").value;
+ if(p.length<8){msg("resetMsg","पासवर्ड कम से कम 8 अक्षर का रखें।");return}
+ if(p!==c){msg("resetMsg","दोनों पासवर्ड एक जैसे नहीं हैं।");return}
+ const {data,error}=await db.auth.updateUser({password:p});
+ if(error){msg("resetMsg","पासवर्ड सेव नहीं हुआ: "+error.message);return}
+ msg("resetMsg","नया पासवर्ड सफलतापूर्वक सेव हो गया। अब Admin Login में इसी पासवर्ड से लॉगिन करें।");
+ $("newPassword").value="";$("confirmPassword").value="";
+ $("passwordResetPanel").classList.add("hidden");
+ history.replaceState(null,document.title,location.pathname+location.search);
+}
+function showRecoveryForm(){
+ $("passwordResetPanel").classList.remove("hidden");
+ $("passwordResetPanel").scrollIntoView({behavior:"smooth",block:"center"});
+ msg("resetMsg","रिकवरी लिंक मान्य है। अब नया पासवर्ड सेट करें।");
+}
 $("submitOrder").addEventListener("click",submitOrder);
 $("login").addEventListener("click",login);
 $("logout").addEventListener("click",logout);
 $("refreshOrders").addEventListener("click",loadAdmin);
-if(db){loadProducts();db.auth.onAuthStateChange(async(_event,session)=>{if(session?.user && await isAdmin()){$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";loadAdmin()}})}
-else{ $("products").textContent="Supabase सेटअप बाकी है।";msg("adminMsg","पहले Supabase URL और Publishable/anon key भरें।"); }
+$("saveNewPassword").addEventListener("click",saveNewPassword);
+
+if(db){
+ loadProducts();
+ db.auth.onAuthStateChange((event,session)=>{
+   if(event==="PASSWORD_RECOVERY"){showRecoveryForm();return}
+   if(session?.user && event==="SIGNED_IN"){setTimeout(async()=>{if(await isAdmin()){$("adminPanel").classList.remove("hidden");$("logout").style.display="inline-block";await loadAdmin()}},0)}
+ });
+ // Fallback: Supabase recovery redirect may already have created a session before listener setup.
+ if(new URLSearchParams(location.hash.slice(1)).get("type")==="recovery"){showRecoveryForm()}
+}else{$("products").textContent="Supabase सेटअप बाकी है।";msg("adminMsg","पहले Supabase URL और Publishable/anon key भरें।")}
 </script>
 </body>
 </html>
